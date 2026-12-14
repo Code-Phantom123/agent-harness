@@ -1,0 +1,16 @@
+.env
+.env.*
+.dsh.env
+dist/
+node_modules/
+logs/
+coverage/
+.harness-bench/
+*.log
+harness-bench
+harness-bench.exe
+answer.md
+answer.txt
+dsh_trace.jsonl
+*.tsbuildinfo
+.DS_Store

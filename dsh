@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -u
+
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+
+# Runner 启动参数固定为：
+# --baseurl <url> --key <key> prompt <text>
+if [[ "${1:-}" == "--baseurl" ]]; then
+  if [[ -f "$SCRIPT_DIR/dist/headless.mjs" ]]; then
+    exec node "$SCRIPT_DIR/dist/headless.mjs" "$@"
+  fi
+  exec "$SCRIPT_DIR/node_modules/.bin/tsx" "$SCRIPT_DIR/src/headless.ts" "$@"
+fi
+
+cd "$SCRIPT_DIR" || exit 1
+exec ./node_modules/.bin/tsx src/cli.ts \
+  --provider deepseek --preset web-research --demo \
+  --session "${1:-$HOME/dsh-demo-$(date +%m%d-%H%M%S)}"

@@ -1,0 +1,24 @@
+{
+  "name": "agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "dsh（deepseek harness）最小 core 实现：agent 循环 / llm 提供方 / 工具注册表 / 会话 / 预算",
+  "type": "module",
+  "scripts": {
+    "build:headless": "esbuild src/headless.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/headless.mjs",
+    "demo": "tsx src/index.ts",
+    "demo:check": "tsx scripts/demo-check.ts",
+    "deepseek:check": "tsx scripts/deepseek-check.ts",
+    "serper:check": "tsx scripts/serper-check.ts",
+    "firecrawl:check": "tsx scripts/firecrawl-check.ts",
+    "try-search": "tsx scripts/try-search.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
